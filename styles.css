@@ -184,3 +184,9 @@ nav.menu{width:min(360px,94vw);max-width:360px;max-height:calc(100dvh - 130px);o
 nav.menu.open{display:grid;grid-template-columns:1fr;gap:8px}
 nav.menu a{display:flex;width:100%;justify-content:flex-start;text-align:left;padding:13px 18px;font-size:15.5px;border-radius:12px;line-height:1.35}
 @media(max-width:640px){.float-actions{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}nav.menu{right:8px;width:min(360px,94vw)}}
+
+/* ===== Fix 2026-12-24: menu panel fits longest label, no empty right space ===== */
+nav.menu{width:max-content;max-width:min(78vw,320px);right:12px;left:auto;padding:10px}
+nav.menu.open{display:flex;flex-direction:column;gap:8px}
+nav.menu a{width:auto;padding:12px 16px}
+@media(max-width:640px){nav.menu{right:8px;width:max-content;max-width:min(78vw,320px)}}
