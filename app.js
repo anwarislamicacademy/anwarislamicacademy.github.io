@@ -11,7 +11,10 @@ if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormD
 const text=`Assalamu alaikum, I want admission / a free trial class.%0AName: ${encodeURIComponent(d.get('name')||'')}%0AAge: ${encodeURIComponent(d.get('age')||'')}%0ACountry: ${encodeURIComponent(d.get('country')||'')}%0ACourse: ${encodeURIComponent(d.get('course')||'')}%0APrevious learning: ${encodeURIComponent(d.get('experience')||'')}`;
 window.open(`https://wa.me/923407238675?text=${text}`,'_blank');});}
 document.querySelectorAll('[data-say]').forEach(el=>el.addEventListener('click',()=>{
-try{const u=new SpeechSynthesisUtterance(el.dataset.say);u.lang='ar-SA';u.rate=.65;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}));
+document.querySelectorAll('.letter.playing').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');
+const ln=document.querySelector('#letter-name');if(ln&&el.dataset.name)ln.textContent=el.dataset.say+' — '+el.dataset.name;
+try{const u=new SpeechSynthesisUtterance(el.dataset.say);u.lang='ar-SA';u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+setTimeout(()=>el.classList.remove('playing'),900);}));
 const quiz=document.querySelector('#quiz');
 if(quiz){let score=0,answered=0;const total=quiz.querySelectorAll('.quiz-q').length;
 quiz.querySelectorAll('button[data-correct]').forEach(btn=>btn.addEventListener('click',()=>{
