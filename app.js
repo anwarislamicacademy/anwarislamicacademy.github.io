@@ -1,0 +1,46 @@
+
+const themeBtn=document.querySelector('.theme-btn');
+try{if(localStorage.getItem('aois-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}
+if(themeBtn)themeBtn.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';
+document.documentElement.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀️':'🌙';
+try{localStorage.setItem('aois-theme',dark?'dark':'light');}catch(e){}});
+const b=document.querySelector('.burger'),m=document.querySelector('.menu');
+if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
+const form=document.querySelector('#admission-form');
+if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+const text=`Assalamu alaikum, I want admission / a free trial class.%0AName: ${encodeURIComponent(d.get('name')||'')}%0AAge: ${encodeURIComponent(d.get('age')||'')}%0ACountry: ${encodeURIComponent(d.get('country')||'')}%0ACourse: ${encodeURIComponent(d.get('course')||'')}%0APrevious learning: ${encodeURIComponent(d.get('experience')||'')}`;
+window.open(`https://wa.me/923407238675?text=${text}`,'_blank');});}
+document.querySelectorAll('[data-say]').forEach(el=>el.addEventListener('click',()=>{
+try{const u=new SpeechSynthesisUtterance(el.dataset.say);u.lang='ar-SA';u.rate=.65;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}));
+const quiz=document.querySelector('#quiz');
+if(quiz){let score=0,answered=0;const total=quiz.querySelectorAll('.quiz-q').length;
+quiz.querySelectorAll('button[data-correct]').forEach(btn=>btn.addEventListener('click',()=>{
+const q=btn.closest('.quiz-q');if(q.dataset.done)return;q.dataset.done=1;answered++;
+if(btn.dataset.correct==='1'){score++;btn.style.background='#0a7a57';btn.style.color='#fff';}
+else{btn.style.background='#b3261e';btn.style.color='#fff';const right=q.querySelector('[data-correct="1"]');right.style.background='#0a7a57';right.style.color='#fff';}
+if(answered===total)document.querySelector('#quiz-result').textContent=`Your score: ${score} / ${total}. Keep practising with a teacher for correct recitation.`;}));}
+
+const mf=document.querySelector('#message-form');
+if(mf){mf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(mf);
+window.location.href='mailto:anwaronlineislamicstudies@gmail.com?subject='+encodeURIComponent('Message from '+(d.get('mname')||''))+'&body='+encodeURIComponent(d.get('message')||'');});}
+// Sensor ripple on every tap
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,nav.menu a,.burger,.theme-btn,.chip');
+if(!el)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height);
+const s=document.createElement('span');s.className='ripple';
+s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+el.appendChild(s);setTimeout(()=>s.remove(),550);});
+// Close small menu on link tap / outside tap
+if(b&&m){m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('header')){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});}
+// Moving home banner carousel (lightweight, pauses on touch/hover)
+const car=document.querySelector('.carousel');
+if(car){const track=car.querySelector('.car-track'),slides=track.children.length,dots=[...car.querySelectorAll('.car-dot')];
+let i=0,timer;const go=n=>{i=(n+slides)%slides;track.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+const play=()=>{clearInterval(timer);timer=setInterval(()=>go(i+1),4000)};
+dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
+['pointerdown','mouseenter'].forEach(ev=>car.addEventListener(ev,()=>clearInterval(timer)));
+['pointerup','mouseleave'].forEach(ev=>car.addEventListener(ev,play));
+let sx=null;car.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+car.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null;play()},{passive:true});
+go(0);play();}
