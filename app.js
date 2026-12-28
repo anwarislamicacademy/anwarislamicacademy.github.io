@@ -9,8 +9,7 @@ if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.se
 const form=document.querySelector('#admission-form');
 if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
 const lines=['Assalamu alaikum, I want to book a free trial class.','Full Name: '+(d.get('name')||''),'Email: '+(d.get('email')||''),'WhatsApp: '+(d.get('whatsapp')||''),'Age: '+(d.get('age')||''),'Country: '+(d.get('country')||''),'Course of Interest: '+(d.get('course')||''),'Message / Preferred Timings: '+(d.get('experience')||'')];
-const text=encodeURIComponent(lines.join('
-'));
+const text=encodeURIComponent(lines.join('\n'));
 window.open(`https://wa.me/923407238675?text=${text}`,'_blank');});}
 document.querySelectorAll('[data-say]').forEach(el=>el.addEventListener('click',()=>{
 document.querySelectorAll('.letter.playing').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');
@@ -53,6 +52,11 @@ go(0);play();}
 (function(){const els=document.querySelectorAll('.course-block,.card,.step,.pillar,.qari,.contact-card,details,.page-banner,.trial-form');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(el=>el.classList.add('reveal'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-els.forEach(el=>io.observe(el));})();
+const show=el=>el.classList.add('in');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 80px 0px'});
+els.forEach(el=>io.observe(el));
+const check=()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight+80&&r.bottom>0)show(el)});
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+setTimeout(check,300);setTimeout(check,1200);
+setTimeout(()=>els.forEach(show),8000);})();
 

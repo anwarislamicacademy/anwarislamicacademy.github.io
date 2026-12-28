@@ -233,3 +233,13 @@ ul.checks li::before{content:"✓ ";color:#b8860b;font-weight:900}
 .course-body .btn{width:100%}
 .page-banner{border:3px solid var(--gold);border-radius:18px}
 
+/* ===== Button fix 2026-12-28: clickable Learn More, theme, carousel dots ===== */
+.course-block,.course-body{position:relative}
+.course-body .btn,.btn{position:relative;z-index:2;pointer-events:auto;cursor:pointer}
+.reveal{pointer-events:auto}
+.car-dots{z-index:5;pointer-events:auto;padding:6px}
+.car-dot{width:26px;height:26px;min-width:26px;pointer-events:auto;touch-action:manipulation;background:rgba(255,255,255,.55)}
+.car-dot.on{background:var(--gold)}
+.theme-btn,.burger{position:relative;z-index:90;pointer-events:auto;touch-action:manipulation;flex:0 0 auto}
+header{z-index:100}
+
