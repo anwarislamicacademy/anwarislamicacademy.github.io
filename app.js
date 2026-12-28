@@ -1,10 +1,10 @@
 
-const themeBtn=document.querySelector('.theme-btn');
+const themeBtn=window.__aoisInline?null:document.querySelector('.theme-btn');
 try{if(localStorage.getItem('aois-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}
 if(themeBtn)themeBtn.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';
 document.documentElement.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀️':'🌙';
 try{localStorage.setItem('aois-theme',dark?'dark':'light');}catch(e){}});
-const b=document.querySelector('.burger'),m=document.querySelector('.menu');
+const b=window.__aoisInline?null:document.querySelector('.burger'),m=document.querySelector('.menu');
 if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
 const form=document.querySelector('#admission-form');
 if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
@@ -37,7 +37,7 @@ el.appendChild(s);setTimeout(()=>s.remove(),550);});
 if(b&&m){m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 document.addEventListener('pointerdown',e=>{if(m.classList.contains('open')&&!e.target.closest('header')){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});}
 // Moving home banner carousel (lightweight, pauses on touch/hover)
-const car=document.querySelector('.carousel');
+const car=window.__aoisInline?null:document.querySelector('.carousel');
 if(car){const track=car.querySelector('.car-track'),slides=track.children.length,dots=[...car.querySelectorAll('.car-dot')];
 let i=0,timer;const go=n=>{i=(n+slides)%slides;track.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
 const play=()=>{clearInterval(timer);timer=setInterval(()=>go(i+1),4000)};
@@ -49,7 +49,7 @@ car.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouche
 if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null;play()},{passive:true});
 go(0);play();}
 // Gentle scroll reveal: banners/cards open slowly as user scrolls
-(function(){const els=document.querySelectorAll('.course-block,.card,.step,.pillar,.qari,.contact-card,details,.page-banner,.trial-form');
+(function(){if(window.__aoisInline)return;const els=document.querySelectorAll('.course-block,.card,.step,.pillar,.qari,.contact-card,details,.page-banner,.trial-form');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(el=>el.classList.add('reveal'));
 const show=el=>el.classList.add('in');
