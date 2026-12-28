@@ -8,7 +8,9 @@ const b=document.querySelector('.burger'),m=document.querySelector('.menu');
 if(b&&m){b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
 const form=document.querySelector('#admission-form');
 if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
-const text=`Assalamu alaikum, I want admission / a free trial class.%0AName: ${encodeURIComponent(d.get('name')||'')}%0AAge: ${encodeURIComponent(d.get('age')||'')}%0ACountry: ${encodeURIComponent(d.get('country')||'')}%0ACourse: ${encodeURIComponent(d.get('course')||'')}%0APrevious learning: ${encodeURIComponent(d.get('experience')||'')}`;
+const lines=['Assalamu alaikum, I want to book a free trial class.','Full Name: '+(d.get('name')||''),'Email: '+(d.get('email')||''),'WhatsApp: '+(d.get('whatsapp')||''),'Age: '+(d.get('age')||''),'Country: '+(d.get('country')||''),'Course of Interest: '+(d.get('course')||''),'Message / Preferred Timings: '+(d.get('experience')||'')];
+const text=encodeURIComponent(lines.join('
+'));
 window.open(`https://wa.me/923407238675?text=${text}`,'_blank');});}
 document.querySelectorAll('[data-say]').forEach(el=>el.addEventListener('click',()=>{
 document.querySelectorAll('.letter.playing').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');
@@ -47,3 +49,10 @@ let sx=null;car.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passiv
 car.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;
 if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null;play()},{passive:true});
 go(0);play();}
+// Gentle scroll reveal: banners/cards open slowly as user scrolls
+(function(){const els=document.querySelectorAll('.course-block,.card,.step,.pillar,.qari,.contact-card,details,.page-banner,.trial-form');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(el=>el.classList.add('reveal'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(el=>io.observe(el));})();
+
