@@ -243,3 +243,28 @@ ul.checks li::before{content:"✓ ";color:#b8860b;font-weight:900}
 .theme-btn,.burger{position:relative;z-index:90;pointer-events:auto;touch-action:manipulation;flex:0 0 auto}
 header{z-index:100}
 
+/* ===== Quran Recitation Excellence Program (homepage) ===== */
+.reciter-program{margin:42px 0;padding:clamp(22px,4vw,42px);border-radius:30px;color:#fff8e6;background:radial-gradient(circle at 15% 0,rgba(201,162,39,.35),transparent 34%),linear-gradient(155deg,#073d2e,#0b5c46 52%,#17365d);border:3px solid var(--gold);box-shadow:0 18px 42px rgba(4,40,30,.25);overflow:hidden}
+.reciter-program h2,.reciter-program h3{color:#ffe9a8}.reciter-program .lead{color:#fff8e6}
+.reciter-eyebrow{display:inline-block;padding:6px 14px;border:1.5px solid var(--gold);border-radius:999px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#ffe9a8;background:rgba(0,0,0,.18)}
+.reciter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:22px 0}
+.reciter-card{background:rgba(255,253,245,.97);color:var(--ink);border-radius:22px;padding:16px;border:2px solid rgba(201,162,39,.65);text-align:center;position:relative}
+.reciter-card img,.reciter-slide img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:2px solid var(--gold);background:#123}
+.reciter-card h3{color:var(--green);margin:.65em 0 .2em;font-size:21px}.reciter-card p{color:var(--muted);margin:.2em 0 12px}
+.selected-badge{display:none;position:absolute;top:10px;right:10px;z-index:2;background:var(--gold);color:#17352b;font-weight:900;border-radius:999px;padding:5px 11px}
+.is-selected{outline:4px solid var(--gold)}.is-selected .selected-badge{display:inline-block}
+.reciter-carousel{position:relative;margin:24px auto;max-width:760px;background:rgba(0,0,0,.18);border:2px solid rgba(255,233,168,.55);border-radius:26px;padding:18px;overflow:hidden}
+.reciter-viewport{overflow:hidden;border-radius:20px}.reciter-track{display:flex;transition:transform .75s cubic-bezier(.22,.8,.24,1)}
+.reciter-slide{min-width:100%;text-align:center;padding:4px}.reciter-slide img{max-height:520px}
+.reciter-slide h3{font-size:clamp(25px,5vw,38px);margin:.55em 0 .1em}.reciter-slide p{color:#fff8e6;margin:.2em 0 14px}
+.reciter-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.reciter-actions .btn{min-height:52px}
+.reciter-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.reciter-arrow{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:#fff8e6;color:var(--green);font-size:28px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.reciter-dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.reciter-dot{width:28px;height:28px;border-radius:50%;border:2px solid #ffe9a8;background:rgba(255,255,255,.25);cursor:pointer;padding:0}.reciter-dot.on{background:var(--gold);transform:scale(1.15)}
+.reciter-status{text-align:center;font-weight:800;color:#ffe9a8;min-height:1.6em}
+.stage-grid,.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:20px 0}
+.stage-card,.path-card{background:#fffdf5;color:var(--ink);border-radius:22px;padding:22px;border-top:7px solid var(--gold)}
+.stage-card h3,.path-card h3{color:var(--green);margin-top:0}.stage-card ul,.path-card ul{padding-left:20px}.stage-card li,.path-card li{margin:.45em 0}
+.reciter-note{font-size:14px;color:#e8dfc4;text-align:center}.reciter-note a{color:#ffe9a8}
+@media(max-width:560px){.reciter-program{padding:20px 14px}.reciter-carousel{padding:12px}.reciter-actions .btn{width:100%}}
+
