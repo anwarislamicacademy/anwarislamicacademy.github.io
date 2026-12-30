@@ -1,0 +1,43 @@
+name: Extract Anwar website zip
+
+on:
+  push:
+    paths:
+      - 'anwar-website-netlify.zip'
+      - '.github/workflows/extract-zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip into repository root
+        run: |
+          set -euo pipefail
+          test -f anwar-website-netlify.zip
+          rm -rf /tmp/anwar-site
+          mkdir -p /tmp/anwar-site
+          unzip -q anwar-website-netlify.zip -d /tmp/anwar-site
+          test -f /tmp/anwar-site/index.html
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name '.nojekyll' ! -name 'anwar-website-netlify.zip' -exec rm -rf {} +
+          cp -a /tmp/anwar-site/. .
+          touch .nojekyll
+          rm -f anwar-website-netlify.zip
+          rm -f .github/workflows/extract-zip.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+      - name: Commit extracted website
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'Deploy Anwar website from zip'
+          git push
