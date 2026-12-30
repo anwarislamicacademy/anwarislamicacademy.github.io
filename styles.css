@@ -312,3 +312,10 @@ header{z-index:100}
 .car-dot.on{background:var(--gold);transform:scale(1.25)}
 /* program card image full width edge-to-edge 16:9 */
 img[src*="program-card"]{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* 2026-12-30: every course banner complete in separate box, detail separate below */
+.course-block{background:transparent;border:0;border-radius:0;overflow:visible;padding:0}
+.course-banner-box{background:#fff8e7;border:3px solid var(--gold);border-radius:22px;overflow:hidden;margin:0 0 14px;line-height:0}
+.course-banner-box .course-banner{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#fff8e7;border:0;border-radius:0;margin:0}
+.course-block .course-body{background:#fffdf5;border:2px solid var(--line);border-radius:22px;padding:20px 22px 22px}
+html[data-theme="dark"] .course-block{background:transparent}
+html[data-theme="dark"] .course-block .course-body{background:#163128}
