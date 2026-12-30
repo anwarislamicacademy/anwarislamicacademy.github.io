@@ -297,3 +297,10 @@ header{z-index:100}
 @media(max-width:560px){.thumb-group img{height:50px;width:89px}.reciter-end .thumb-group img{height:62px;width:110px}}
 @media(prefers-reduced-motion:reduce){.thumb-track{animation:none}.thumb-strip{overflow-x:auto}}
 
+
+/* 2026-12-30: thumbnail course-name overlay + click-through */
+.thumb-item{position:relative;flex:0 0 auto;display:block;border-radius:12px;overflow:hidden;line-height:0}
+.thumb-item:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.thumb-label{position:absolute;left:0;right:0;bottom:0;padding:3px 5px;background:rgba(4,47,36,.82);color:#fff8dc;font-size:9px;font-weight:700;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb-track{animation-duration:95s}
+.car-slide a{display:block;height:100%}
