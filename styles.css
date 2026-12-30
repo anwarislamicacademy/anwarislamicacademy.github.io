@@ -319,3 +319,21 @@ img[src*="program-card"]{width:100%;height:auto;aspect-ratio:16/9;object-fit:cov
 .course-block .course-body{background:#fffdf5;border:2px solid var(--line);border-radius:22px;padding:20px 22px 22px}
 html[data-theme="dark"] .course-block{background:transparent}
 html[data-theme="dark"] .course-block .course-body{background:#163128}
+/* 2026-12-30: reciter section separate boxes, banner complete never cut */
+.reciter-program-banner-box{text-align:center}
+.program-banner-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff8e7;border:3px solid var(--gold);border-radius:20px;margin:16px 0 2px}
+.reciter-moving{background:none;border:0;box-shadow:none;padding:0;max-width:760px}
+.reciter-moving .reciter-carousel{background:none;border:0;padding:0;margin:0;overflow:visible}
+.reciter-moving .reciter-viewport{overflow:hidden;border-radius:0}
+.reciter-slide{padding:0 2px}
+.reciter-banner-box{position:relative;background:#fff8e7;border:3px solid var(--gold);border-radius:24px;padding:10px;margin:0 0 14px;line-height:0;box-shadow:0 12px 30px rgba(4,40,30,.18)}
+.reciter-slide .reciter-banner-box img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#fff8e7;border:0;border-radius:16px}
+.reciter-detail-box{background:linear-gradient(155deg,#073d2e,#0b5c46 55%,#17365d);border:3px solid var(--gold);border-radius:24px;padding:18px 20px;margin:0 0 14px;color:#fff8e6;text-align:center}
+.reciter-detail-box h3{margin:.1em 0 .25em}
+.reciter-detail-box p{margin:.2em 0 .1em;color:#fff8e6}
+.reciter-audio-box{background:#fffdf5;border:3px solid var(--gold);border-radius:24px;padding:18px 20px 20px;margin:0 0 14px;text-align:center;box-shadow:0 12px 30px rgba(4,40,30,.14)}
+.reciter-audio-box audio{display:block;width:100%;max-width:520px;margin:0 auto 14px;height:44px}
+.reciter-moving .reciter-nav{background:#fff8e7;border:2px solid var(--gold);border-radius:20px;padding:10px 14px;margin-top:2px}
+.reciter-moving .reciter-status{color:var(--green);margin:12px 0 0}
+html[data-theme="dark"] .reciter-audio-box{background:#163128}
+html[data-theme="dark"] .reciter-moving .reciter-status{color:#ffe9a8}
