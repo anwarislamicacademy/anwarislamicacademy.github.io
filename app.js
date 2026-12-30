@@ -11,10 +11,11 @@ if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormD
 const lines=['Assalamu alaikum, I want to book a free trial class.','Full Name: '+(d.get('name')||''),'Email: '+(d.get('email')||''),'WhatsApp: '+(d.get('whatsapp')||''),'Age: '+(d.get('age')||''),'Country: '+(d.get('country')||''),'Course of Interest: '+(d.get('course')||''),'Message / Preferred Timings: '+(d.get('experience')||'')];
 const text=encodeURIComponent(lines.join('\n'));
 window.open(`https://wa.me/923407238675?text=${text}`,'_blank');});}
+const LETTER_AUDIO={"ا": "alif", "ب": "ba", "ت": "ta", "ث": "tha", "ج": "jeem", "ح": "ha", "خ": "kha", "د": "dal", "ذ": "dhal", "ر": "ra", "ز": "zay", "س": "seen", "ش": "sheen", "ص": "sad", "ض": "dad", "ط": "tta", "ظ": "zha", "ع": "ain", "غ": "ghain", "ف": "fa", "ق": "qaf", "ك": "kaf", "ل": "lam", "م": "meem", "ن": "noon", "ه": "haa", "و": "waw", "ء": "hamzah", "ي": "ya"};let _letterAudio=null;
 document.querySelectorAll('[data-say]').forEach(el=>el.addEventListener('click',()=>{
 document.querySelectorAll('.letter.playing').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');
 const ln=document.querySelector('#letter-name');if(ln&&el.dataset.name)ln.textContent=el.dataset.say+' — '+el.dataset.name;
-try{const u=new SpeechSynthesisUtterance(el.dataset.say);u.lang='ar-SA';u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+try{const f=LETTER_AUDIO[el.dataset.say];if(f){if(_letterAudio)_letterAudio.pause();_letterAudio=new Audio('audio/letters/'+f+'.mp3');_letterAudio.play();}}catch(e){}
 setTimeout(()=>el.classList.remove('playing'),900);}));
 const quiz=document.querySelector('#quiz');
 if(quiz){let score=0,answered=0;const total=quiz.querySelectorAll('.quiz-q').length;
