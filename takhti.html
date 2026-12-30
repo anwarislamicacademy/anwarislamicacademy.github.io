@@ -7,7 +7,7 @@
 <meta name="description" content="Noorani Qaida Huruf-e-Tahajji takhti: 29 Arabic letters, tap to hear pronunciation, with combined letter forms.">
 <meta name="theme-color" content="#044d38">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23044d38'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffe9a8'>A</text></svg>">
-<link rel="stylesheet" href="styles.css?v=20261230h">
+<link rel="stylesheet" href="styles.css?v=20261230i">
 </head>
 <body>
 <div class="announce">Admissions Open — Book Your Free Trial Class Today <a href="admissions.html">Book Free Trial →</a></div>
@@ -85,7 +85,7 @@ var els=document.querySelectorAll('.course-block,.card,.step,.pillar,.qari,.cont
 if(els.length&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 els.forEach(function(el){el.classList.add('reveal');});
 var show=function(el){el.classList.add('in');};
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 80px 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 220px 0px'});
 els.forEach(function(el){io.observe(el);});
 var check=function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight+80&&r.bottom>0)show(el);});};
 window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
@@ -93,5 +93,5 @@ setTimeout(check,300);setTimeout(check,1200);setTimeout(function(){els.forEach(s
 }
 })();
 </script>
-<script src="app.js?v=20261230h" defer></script>
+<script src="app.js?v=20261230i" defer></script>
 </body></html>

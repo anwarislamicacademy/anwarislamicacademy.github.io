@@ -54,7 +54,7 @@ go(0);play();}
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(el=>el.classList.add('reveal'));
 const show=el=>el.classList.add('in');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 80px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 220px 0px'});
 els.forEach(el=>io.observe(el));
 const check=()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight+80&&r.bottom>0)show(el)});
 addEventListener('scroll',check,{passive:true});addEventListener('resize',check);

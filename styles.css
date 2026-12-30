@@ -311,7 +311,7 @@ header{z-index:100}
 .car-dot{width:8px;height:8px;min-width:8px;border:1px solid #b8860b;background:rgba(4,47,36,.25)}
 .car-dot.on{background:var(--gold);transform:scale(1.25)}
 /* program card image full width edge-to-edge 16:9 */
-img[src*="program-card"]{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+img[src*="program-card"]{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff8e7}
 /* 2026-12-30: every course banner complete in separate box, detail separate below */
 .course-block{background:transparent;border:0;border-radius:0;overflow:visible;padding:0}
 .course-banner-box{background:#fff8e7;border:3px solid var(--gold);border-radius:22px;overflow:hidden;margin:0 0 14px;line-height:0}
@@ -337,3 +337,5 @@ html[data-theme="dark"] .course-block .course-body{background:#163128}
 .reciter-moving .reciter-status{color:var(--green);margin:12px 0 0}
 html[data-theme="dark"] .reciter-audio-box{background:#163128}
 html[data-theme="dark"] .reciter-moving .reciter-status{color:#ffe9a8}
+/* faster scroll reveal */
+.reveal{transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
