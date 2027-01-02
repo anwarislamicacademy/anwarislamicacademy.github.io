@@ -1,0 +1,28 @@
+name: samples-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/samples-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract samples files only and clean up
+        run: |
+          set -e
+          unzip -l samples-fix.zip
+          mkdir -p samples /tmp/samples-fix
+          if unzip -l samples-fix.zip | grep -q ' samples/index.html$'; then unzip -o samples-fix.zip 'samples/index.html' 'samples/footer-banner.webp'; else unzip -o samples-fix.zip -d /tmp/samples-fix && cp "$(find /tmp/samples-fix -path '*/samples/index.html' | head -1)" samples/index.html && cp "$(find /tmp/samples-fix -path '*/samples/footer-banner.webp' | head -1)" samples/footer-banner.webp; fi
+          test -s samples/index.html
+          test -s samples/footer-banner.webp
+          rm -f samples-fix.zip .github/workflows/samples-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- samples/index.html samples/footer-banner.webp samples-fix.zip .github/workflows/samples-fix.yml
+          git status --short
+          git commit -m "Deploy samples-fix samples files [skip ci]"
+          git push
