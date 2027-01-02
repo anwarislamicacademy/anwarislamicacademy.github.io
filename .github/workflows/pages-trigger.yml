@@ -1,0 +1,19 @@
+name: pages-trigger
+on:
+  push:
+    paths:
+      - '.github/workflows/pages-trigger.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -f .github/workflows/pages-trigger.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- .github/workflows/pages-trigger.yml
+          git commit -m "Remove temporary pages trigger workflow"
+          git push
